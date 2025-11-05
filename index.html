@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Feliz aniversário Meu amor, eu te amo muito ❤️</title>
+  <style>
+    :root{
+      --bg1: #fff6fb;
+      --bg2: #fff0f7;
+      --accent: #ff6fa3;
+      --accent-2: #b28cff;
+      --gold: #f2c94c;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 8px 30px rgba(0,0,0,0.12);
+      --maxw: 1100px;
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body{height:100%; margin:0; background:linear-gradient(180deg,var(--bg1),var(--bg2)); color:#2b2b2b;}
+    .wrap{max-width:var(--maxw); margin:30px auto; padding:28px; position:relative;}
+
+    header.hero{
+      display:flex; gap:24px; align-items:center; justify-content:space-between;
+      background: linear-gradient(90deg, rgba(255,255,255,0.8), rgba(255,255,255,0.7));
+      padding:28px; border-radius:20px; box-shadow:var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+    .left{
+      flex:1;
+      min-width:260px;
+    }
+    .title{
+      font-size:34px; margin:0 0 8px 0; letter-spacing: -0.5px;
+      display:flex; gap:12px; align-items:center;
+    }
+    .title .name{
+      color:var(--accent); font-weight:700;
+      text-shadow: 0 2px 12px rgba(178,140,255,0.28);
+    }
+    .subtitle{margin:0; font-size:16px; color:#555;}
+    .typed{font-size:18px; margin-top:16px; color:#333; min-height:48px;}
+
+    .right{
+      width:320px; display:flex; flex-direction:column; align-items:center; gap:12px;
+    }
+
+    .card-photo{
+      width:320px; height:320px; border-radius:16px; overflow:hidden; box-shadow:var(--shadow); position:relative;
+      border: 5px solid rgba(255,255,255,0.55);
+    }
+    .card-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+
+    /* small controls row */
+    .controls{display:flex; gap:8px; margin-top:6px;}
+    .btn{
+      background:linear-gradient(180deg,var(--accent),var(--accent-2)); color:white; border:none; padding:10px 14px; border-radius:10px;
+      cursor:pointer; box-shadow: 0 6px 18px rgba(178,140,255,0.18); font-weight:600;
+    }
+    .btn.secondary{background:transparent; color:var(--accent); border:1px solid rgba(178,140,255,0.18); box-shadow:none;}
+
+    /* gallery */
+    .gallery{
+      margin-top:20px; display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap:16px;
+    }
+    .photo-thumb{
+      border-radius:12px; overflow:hidden; position:relative; background:var(--glass); box-shadow: 0 10px 30px rgba(0,0,0,0.06); cursor:pointer;
+    }
+    .photo-thumb img{width:100%; height:220px; object-fit:cover; display:block; transition: transform .45s ease;}
+    .photo-thumb:hover img{transform:scale(1.03);}
+
+    /* modal */
+    .modal{
+      position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:9999;
+      background:linear-gradient(180deg, rgba(10,10,10,0.45), rgba(30,30,30,0.6));
+    }
+    .modal.open{display:flex;}
+    .modal .imgwrap{width:92%; max-width:900px; border-radius:14px; overflow:hidden; background:#111; padding:12px;}
+    .modal img{width:100%; height:auto; display:block;}
+
+    /* hearts */
+    .hearts{position:fixed; left:0; top:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index:2}
+    .heart{
+      position:absolute; width:22px; height:22px; transform:translate(-50%,-50%) rotate(-45deg);
+      background:var(--accent); border-radius:4px; opacity:.95;
+      animation:floatUp linear forwards;
+    }
+    .heart::before, .heart::after{content:""; position:absolute; width:22px; height:22px; background:inherit; border-radius:50%;}
+    .heart::before{top:-11px; left:0;}
+    .heart::after{left:11px; top:0;}
+
+    @keyframes floatUp{
+      0%{ transform:translateY(0) scale(0.8) rotate(-10deg); opacity:1; }
+      100%{ transform:translateY(-900px) scale(1.4) rotate(20deg); opacity:0; }
+    }
+
+    /* confetti (canvas sits on top) */
+    #confettiCanvas{ position:fixed; inset:0; pointer-events:none; z-index:3; }
+
+    /* footer/typing area */
+    footer{margin-top:18px; display:flex; align-items:center; justify-content:space-between; gap:12px;}
+    .messageBox{
+      background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+      padding:16px; border-radius:12px; box-shadow:var(--shadow); flex:1;
+    }
+    .messageBox p{margin:0; font-size:15px; color:#333; line-height:1.4;}
+    .signature{margin-top:10px; font-weight:700; color:var(--accent); font-size:15px;}
+
+    /* small responsive */
+    @media (max-width:900px){
+      header.hero{flex-direction:column; align-items:stretch;}
+      .right{width:100%;}
+      .card-photo{height:260px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="left">
+        <h1 class="title">
+          <span>Feliz aniversário,</span>
+          <span class="name">meu amor ❤️</span>
+          <svg width="36" height="36" viewBox="0 0 24 24" style="filter:drop-shadow(0 6px 14px rgba(242,201,76,0.12))">
+            <path fill="#f2c94c" d="M12 21s-6.716-4.48-9.004-7.05C-0.29 9.423 3.11 4 7.5 4c2.16 0 2.8 1.3 4.5 3.2C13.7 5.3 14.34 4 16.5 4 20.89 4 24.29 9.423 21.004 13.95 18.716 16.52 12 21 12 21z"/>
+          </svg>
+        </h1>
+        <p class="subtitle">Hoje é o seu dia peidorreira e nois vai celebrar cada sorriso, cada abraço e cada momento nosso.</p>
+        <div class="typed" id="typed">Você é meu pedaço favorito do mundo. Obrigado por existir, DE VERDADE.</div>
+      </div>
+
+      <div class="right">
+        <div class="card-photo" id="mainPhoto">
+          <!-- default shows first image -->
+          <img src="BWAW3885.JPG" alt="Anna photo" id="heroImg">
+        </div>
+
+        <div class="controls">
+          <button class="btn" id="prevBtn">◀ Anterior</button>
+          <button class="btn" id="nextBtn">Próxima ▶</button>
+          <button class="btn secondary" id="playMusicBtn">▶ Música</button>
+        </div>
+
+      </div>
+    </header>
+
+    <div class="gallery" id="gallery">
+      <!-- thumbnails -->
+      <div class="photo-thumb" data-src="BWAW3885.JPG"><img src="BWAW3885.JPG" alt=""></div>
+      <div class="photo-thumb" data-src="MAYM8652.JPG"><img src="MAYM8652.JPG" alt=""></div>
+      <div class="photo-thumb" data-src="MJYP5426.JPG"><img src="MJYP5426.JPG" alt=""></div>
+      <div class="photo-thumb" data-src="VCBM6946.JPG"><img src="VCBM6946.JPG" alt=""></div>
+      <div class="photo-thumb" data-src="XMXD5110.JPG"><img src="XMXD5110.JPG" alt=""></div>
+    </div>
+
+    <footer>
+      <div class="messageBox">
+        <p id="longMsg">
+          Amor da minha vida, hoje o mundo ganhou mais brilho porque é seu aniversário. Cada momento com você é um presente, seu sorriso acende minha alegria, seu abraço é o meu lar. Quero que todos os seus sonhos virem canções, e que eu esteja ao seu lado em cada nota. Feliz aniversário, minha princesa.Eu Te amo mais do que posso dizer.
+        </p>
+        <div class="signature">Com todo amor do seu CU CAGÃO ❤️</div>
+      </div>
+
+      <div style="width:260px; text-align:center;">
+        <div style="font-size:13px; color:#555; margin-bottom:8px;"></div>
+        <!-- YouTube player placeholder -->
+        <div id="player" style="width:100%; height:0; padding-bottom:56%; position:relative; border-radius:12px; overflow:hidden;">
+          <iframe id="ytiframe" style="position:absolute; inset:0; border:0" src="https://www.youtube.com/embed/S3ncfrQPpjs?enablejsapi=1&rel=0" allow="autoplay; encrypted-media" title="YouTube Player"></iframe>
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn" id="openFullscreen">Abrir em tela cheia</button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- hearts layer -->
+  <div class="hearts" id="hearts"></div>
+  <!-- confetti canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- modal for full images -->
+  <div class="modal" id="modal">
+    <div class="imgwrap">
+      <img src="" alt="full" id="modalImg">
+    </div>
+  </div>
+
+  <script>
+    /* ========== Setup images array (must match filenames in the same folder) ========== */
+    const images = [
+      "BWAW3885.JPG",
+      "MAYM8652.JPG",
+      "MJYP5426.JPG",
+      "VCBM6946.JPG",
+      "XMXD5110.JPG"
+    ];
+
+    let idx = 0;
+    const heroImg = document.getElementById('heroImg');
+    function showIndex(i){
+      idx = (i + images.length) % images.length;
+      heroImg.src = images[idx];
+    }
+    document.getElementById('nextBtn').addEventListener('click', ()=> showIndex(idx+1));
+    document.getElementById('prevBtn').addEventListener('click', ()=> showIndex(idx-1));
+
+    // thumbnails click to open modal and set hero
+    document.querySelectorAll('.photo-thumb').forEach((el, i)=>{
+      el.addEventListener('click', ()=>{
+        const src = el.getAttribute('data-src');
+        document.getElementById('modalImg').src = src;
+        document.getElementById('modal').classList.add('open');
+        showIndex(i);
+      });
+    });
+    document.getElementById('modal').addEventListener('click', ()=> {
+      document.getElementById('modal').classList.remove('open');
+    });
+
+    /* ========== Typing effect ========== */
+    const typedEl = document.getElementById('typed');
+    const lines = [
+      "Você é meu pedaço favorito do mundo.",
+      "Seu sorriso ilumina meus dias mais escuros.",
+      "Com você, tudo é festa — e hoje é a maior delas.",
+      "Feliz aniversário, meu amor. Anna ❤️"
+    ];
+    let l = 0, ch = 0, forward = true;
+    function typeTick(){
+      const cur = lines[l];
+      if(forward){
+        ch++;
+        typedEl.textContent = cur.slice(0,ch);
+        if(ch >= cur.length) { forward=false; setTimeout(typeTick, 1200); return; }
+      } else {
+        ch--;
+        typedEl.textContent = cur.slice(0,ch);
+        if(ch <= 0){ forward=true; l=(l+1)%lines.length; }
+      }
+      setTimeout(typeTick, forward ? 55 : 28);
+    }
+    setTimeout(typeTick, 600);
+
+    /* ========== floating hearts ========== */
+    const hearts = document.getElementById('hearts');
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const x = Math.random()*100;
+      h.style.left = x + '%';
+      const size = 14 + Math.random()*26;
+      h.style.width = size + 'px';
+      h.style.height = size + 'px';
+      h.style.top = (70 + Math.random()*30) + '%';
+      h.style.background = `linear-gradient(180deg, ${randomColor()}, ${randomColor2()})`;
+      h.style.animationDuration = (4 + Math.random()*4) + 's';
+      hearts.appendChild(h);
+      setTimeout(()=> h.remove(), 9000);
+    }
+    function randomColor(){ return ['#ff6fa3','#ff9ab8','#b28cff'][Math.floor(Math.random()*3)]; }
+    function randomColor2(){ return ['#ff9ab8','#ffd3ea','#ffd8b0'][Math.floor(Math.random()*3)]; }
+    setInterval(spawnHeart, 700);
+
+    /* ========== confetti (simple) ========== */
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let W=canvas.width=innerWidth, H=canvas.height=innerHeight;
+    window.addEventListener('resize', ()=>{ W=canvas.width=innerWidth; H=canvas.height=innerHeight; });
+
+    class Particle {
+      constructor(){
+        this.x = Math.random()*W;
+        this.y = -10 - Math.random()*H*0.2;
+        this.vx = -2 + Math.random()*4;
+        this.vy = 2 + Math.random()*4;
+        this.size = 6 + Math.random()*8;
+        this.rot = Math.random()*360;
+        this.color = ['#ff6fa3','#ffd3ea','#b28cff','#f2c94c'][Math.floor(Math.random()*4)];
+        this.tilt = Math.random()*0.5;
+      }
+      update(){
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.02;
+        this.rot += 3;
+      }
+      draw(){
+        ctx.save();
+        ctx.translate(this.x,this.y);
+        ctx.rotate(this.rot*Math.PI/180);
+        ctx.fillStyle = this.color;
+        ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size*0.6);
+        ctx.restore();
+      }
+    }
+    let parts=[];
+    function spawnConfetti(n=18){ for(let i=0;i<n;i++) parts.push(new Particle()); }
+    function loop(){
+      ctx.clearRect(0,0,W,H);
+      for(let i=parts.length-1;i>=0;i--){
+        parts[i].update();
+        parts[i].draw();
+        if(parts[i].y > H+40) parts.splice(i,1);
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+    // initial burst
+    spawnConfetti(30);
+    // periodic gentle bursts
+    setInterval(()=> spawnConfetti(10), 4000);
+
+    /* ========== YouTube player control: play when user clicks play button ========== */
+    const playBtn = document.getElementById('playMusicBtn');
+    const iframe = document.getElementById('ytiframe');
+    // We'll use postMessage to control the iframe (YouTube Player API)
+    function postToPlayer(cmd){
+      iframe.contentWindow.postMessage(JSON.stringify(cmd), '*');
+    }
+
+    // Prepare player to respond
+    playBtn.addEventListener('click', ()=>{
+      // play command via API (requires enablejsapi=1 in src)
+      postToPlayer({ "event": "command", "func": "playVideo", "args": [] });
+      // small visual feedback
+      playBtn.textContent = "♫ Tocando";
+    });
+
+    // open fullscreen button opens a new window with youtube video directly (user can fullscreen)
+    document.getElementById('openFullscreen').addEventListener('click', ()=>{
+      window.open('https://www.youtube.com/watch?v=S3ncfrQPpjs', '_blank');
+    });
+
+    // Also clicking the main hero photo toggles the photo carousel
+    document.getElementById('mainPhoto').addEventListener('click', ()=> showIndex(idx+1));
+
+    /* ========== small keyboard support: left/right arrows ========== */
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowRight') showIndex(idx+1);
+      if(e.key === 'ArrowLeft') showIndex(idx-1);
+    });
+
+    /* ========== quick mobile-friendly autoplay fallback: if user hasn't clicked, show a hint ========== */
+    let hintTimeout = setTimeout(()=>{
+      const b = document.createElement('div');
+      b.style.position='fixed'; b.style.bottom='20px'; b.style.left='50%'; b.style.transform='translateX(-50%)';
+      b.style.background='linear-gradient(90deg, #ff9ab8, #b28cff)'; b.style.color='#fff'; b.style.padding='10px 16px';
+      b.style.borderRadius='999px'; b.style.boxShadow='0 8px 30px rgba(178,140,255,0.18)';
+      b.style.cursor='pointer'; b.textContent='Toque para ouvir a nossa música';
+      b.addEventListener('click', ()=>{ playBtn.click(); b.remove(); });
+      document.body.appendChild(b);
+      setTimeout(()=> b.remove(), 8000);
+    }, 1800);
+
+  </script>
+</body>
+</html>
